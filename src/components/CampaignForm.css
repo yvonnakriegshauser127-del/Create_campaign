@@ -1,0 +1,1830 @@
+.campaign-form-wrapper {
+  position: relative;
+}
+
+.campaign-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.form-label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.required {
+  color: #e74c3c;
+}
+
+.form-input,
+.form-textarea {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: inherit;
+  transition: all 0.3s ease;
+  background-color: #fff;
+}
+
+.form-input:focus,
+.form-textarea:focus {
+  outline: none;
+  border-color: #667eea;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+  background-color: #fff !important;
+}
+
+.form-input:active,
+.form-textarea:active {
+  background-color: #fff !important;
+}
+
+.form-input:-webkit-autofill,
+.form-input:-webkit-autofill:hover,
+.form-input:-webkit-autofill:focus,
+.form-input:-webkit-autofill:active {
+  -webkit-box-shadow: 0 0 0 30px #fff inset !important;
+  box-shadow: 0 0 0 30px #fff inset !important;
+  -webkit-text-fill-color: #333 !important;
+  background-color: #fff !important;
+}
+
+.form-input.error,
+.form-textarea.error {
+  border-color: #e74c3c;
+}
+
+.form-input.readonly,
+.form-textarea.readonly {
+  background-color: #f5f5f5 !important;
+  cursor: not-allowed;
+  border-color: #d0d0d0;
+}
+
+.form-input.readonly:focus,
+.form-textarea.readonly:focus {
+  border-color: #d0d0d0;
+  box-shadow: none;
+  background-color: #f5f5f5 !important;
+}
+
+.error-message {
+  margin-top: -8px;
+  font-size: 12px;
+  color: #e74c3c;
+}
+
+.form-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+.description-field-wrapper {
+  position: relative;
+}
+
+.description-textarea-wrapper {
+  position: relative;
+}
+
+.save-template-icon-btn {
+  position: absolute;
+  bottom: 12px;
+  right: 24px;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  background-color: rgb(64, 150, 255);
+  color: rgb(255, 255, 255);
+  font-size: 14px;
+  cursor: pointer;
+  box-shadow: rgba(5, 145, 255, 0.1) 0px 2px 0px 0px;
+  transition: 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10;
+  box-sizing: border-box;
+  opacity: 0.6;
+}
+
+.save-template-icon-btn:hover {
+  background-color: rgb(64, 150, 255);
+  color: rgb(255, 255, 255);
+  border-color: transparent;
+  opacity: 1;
+}
+
+.save-template-icon-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+.create-template-button {
+  padding: 12px 24px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  height: 40px;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.create-template-button:hover {
+  background-color: #667eea;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.create-template-button:active {
+  transform: translateY(0);
+}
+
+.input-with-icon {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.input-with-icon .form-input {
+  padding-right: 50px;
+}
+
+.search-icon-button {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #667eea;
+  transition: all 0.3s ease;
+  border-radius: 4px;
+}
+
+.search-icon-button:hover:not(:disabled) {
+  background-color: rgba(102, 126, 234, 0.1);
+  color: #764ba2;
+}
+
+.search-icon-button:active:not(:disabled) {
+  transform: scale(0.95);
+}
+
+.search-icon-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.loading-message {
+  color: #667eea;
+  font-size: 14px;
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* Стили для выбора товаров (как в форме участия) */
+.products-selection {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  max-height: 400px;
+  overflow-y: auto;
+  padding: 8px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fafafa;
+}
+
+.select-all-wrapper {
+  padding: 8px 4px;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.select-all-checkbox-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+}
+
+.products-counter {
+  display: flex;
+  align-items: center;
+  font-size: 14px;
+  color: #666;
+}
+
+.counter-text {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.counter-value {
+  font-weight: 600;
+  color: #667eea;
+}
+
+.counter-total {
+  font-weight: 500;
+  color: #333;
+}
+
+.select-all-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+}
+
+.product-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.product-checkbox {
+  width: 18px;
+  height: 18px;
+  cursor: pointer;
+  flex-shrink: 0;
+  align-self: center;
+}
+
+.product-label {
+  flex: 1;
+  display: block;
+}
+
+.product-label-clickable {
+  cursor: pointer;
+  display: block;
+}
+
+.product-content {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  background-color: #fff;
+  transition: all 0.2s ease;
+}
+
+.product-item:hover .product-content {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+}
+
+.product-checkbox:checked + .product-label .product-content {
+  border-color: #667eea;
+  background-color: #f0f4ff;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.2);
+}
+
+.product-image-carousel-container {
+  flex-shrink: 0;
+  width: 144px;
+  height: 108px;
+  display: flex;
+  flex-direction: row;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  background-color: #fafafa;
+  overflow: hidden;
+}
+
+.product-main-image-container {
+  width: 108px;
+  height: 108px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background-color: #fafafa;
+  position: relative;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.product-image-main-carousel {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: filter 0.3s ease;
+}
+
+.product-image-main-carousel.darkened {
+  filter: brightness(0.5);
+}
+
+.eye-icon-overlay {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  color: #fff;
+  font-size: 24px;
+  z-index: 10;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.product-thumbnails-carousel {
+  width: 30%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  background-color: #fff;
+  border-left: 1px solid #e0e0e0;
+}
+
+.thumbnails-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  width: 100%;
+  flex: 1;
+  overflow: hidden;
+}
+
+.product-thumbnail-carousel {
+  width: 100%;
+  height: calc(33.333% - 2px);
+  object-fit: contain;
+  cursor: pointer;
+  transition: opacity 0.2s ease;
+  padding: 1px;
+}
+
+.product-thumbnail-carousel:hover {
+  opacity: 0.7;
+}
+
+.carousel-arrow {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  width: 16px;
+  height: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: bold;
+  color: #333;
+  z-index: 10;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+  pointer-events: auto;
+}
+
+.carousel-arrow:hover {
+  background-color: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+.carousel-arrow-left {
+  top: 2px;
+}
+
+.carousel-arrow-right {
+  bottom: 2px;
+}
+
+.product-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.product-title {
+  font-size: 14px;
+  font-weight: 500;
+  color: #333;
+  line-height: 1.4;
+}
+
+.product-asin {
+  font-size: 12px;
+  color: #666;
+}
+
+.products-table-wrapper {
+  margin-top: 16px;
+  overflow-anchor: none;
+}
+
+.products-table-container {
+  padding: 20px 0;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+  border: 1px solid #e0e0e0;
+  max-height: 420px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable both-edges;
+  overflow-anchor: none;
+}
+
+.products-table-title {
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+  margin: 0 20px 16px 20px;
+}
+
+.products-table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  border-radius: 0;
+  overflow: hidden;
+  box-shadow: none;
+  table-layout: fixed;
+}
+
+.products-table thead {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+}
+
+.products-table th {
+  padding: 12px 16px;
+  text-align: left;
+  font-weight: 600;
+  font-size: 14px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.products-table td {
+  padding: 12px 16px;
+  border-bottom: 1px solid #e0e0e0;
+  font-size: 14px;
+  color: #333;
+  vertical-align: middle;
+}
+
+.asin-link {
+  color: #667eea;
+  text-decoration: none;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  cursor: pointer;
+}
+
+.asin-link:hover {
+  color: #5568d3;
+  text-decoration: underline;
+}
+
+.asin-link:active {
+  color: #4457b8;
+}
+
+.products-table td:first-child {
+  width: 200px;
+  min-width: 200px;
+  padding: 12px;
+}
+
+.products-table tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.products-table tbody tr:hover {
+  background-color: #f8f9fa;
+}
+
+.product-image-carousel {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  height: 200px;
+  min-height: 200px;
+}
+
+.product-main-image {
+  width: 100%;
+  height: 75%;
+  min-height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  padding: 4px;
+}
+
+.product-image-main {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+  background-color: #fafafa;
+}
+
+.product-image-main:hover {
+  transform: scale(1.02);
+}
+
+.product-thumbnails {
+  display: flex;
+  gap: 6px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  height: 25%;
+  min-height: 40px;
+  padding: 4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: #667eea #f0f0f0;
+}
+
+.product-thumbnails::-webkit-scrollbar {
+  height: 6px;
+}
+
+.product-thumbnails::-webkit-scrollbar-track {
+  background: #f0f0f0;
+  border-radius: 3px;
+}
+
+.product-thumbnails::-webkit-scrollbar-thumb {
+  background: #667eea;
+  border-radius: 3px;
+}
+
+.product-thumbnails::-webkit-scrollbar-thumb:hover {
+  background: #764ba2;
+}
+
+.product-thumbnail {
+  flex-shrink: 0;
+  width: 40px;
+  height: 40px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 2px solid #e0e0e0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.product-thumbnail:hover {
+  border-color: #667eea;
+  transform: scale(1.1);
+}
+
+.product-thumbnail:active {
+  transform: scale(0.95);
+}
+
+/* Старые стили для обратной совместимости */
+.product-image {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+/* Стили для превью изображения */
+.image-preview {
+  position: fixed;
+  z-index: 1000;
+  pointer-events: none;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  padding: 8px;
+  border: 2px solid #667eea;
+  max-width: 400px;
+  max-height: 400px;
+  animation: fadeInPreview 0.2s ease-out;
+}
+
+@keyframes fadeInPreview {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.preview-image {
+  width: 100%;
+  height: 100%;
+  max-width: 384px;
+  max-height: 384px;
+  object-fit: contain;
+  border-radius: 4px;
+  display: block;
+}
+
+.submit-button-container {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 8px;
+}
+
+.submit-button {
+  padding: 17px 16px !important;
+  min-width: 160px;
+  font-size: 16px;
+  font-weight: 600;
+  color: white;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.submit-button.active {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+.submit-button.active:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+}
+
+.submit-button.active:active {
+  transform: translateY(0);
+}
+
+.submit-button.disabled {
+  background: #ccc;
+  cursor: not-allowed;
+  opacity: 0.6;
+}
+
+@media (max-width: 768px) {
+  .form-row {
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .campaign-form {
+    gap: 20px;
+  }
+
+  .submit-button {
+    padding: 14px 24px;
+    font-size: 14px;
+  }
+
+  .products-table {
+    font-size: 12px;
+  }
+
+  .products-table th,
+  .products-table td {
+    padding: 8px 12px;
+  }
+
+  .product-image {
+    width: 60px;
+    height: 60px;
+  }
+
+  .product-main-image {
+    min-height: 90px;
+  }
+
+  .product-thumbnails {
+    min-height: 30px;
+  }
+
+  .product-thumbnail {
+    width: 30px;
+    height: 30px;
+  }
+}
+
+.react-datepicker-wrapper {
+  width: 100%;
+  position: relative;
+  display: block; /* Force block to avoid line-height/vertical-align shifts */
+}
+
+.date-picker-wrapper {
+  position: relative;
+  display: block;
+  width: 100%;
+}
+
+.react-datepicker__input-container {
+  width: 100%;
+  display: block;
+}
+
+.react-datepicker__input-container input {
+  width: 100%;
+  display: block;
+}
+
+/* Force the popper to be fixed to avoid layout shifts completely */
+.campaign-date-popper {
+  z-index: 1000 !important;
+}
+
+.react-datepicker {
+  font-family: inherit;
+  border-radius: 8px;
+  border: 2px solid #e0e0e0;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.react-datepicker__header {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 8px 8px 0 0;
+  border-bottom: none;
+  padding-top: 12px;
+}
+
+.react-datepicker__current-month {
+  color: white;
+  font-weight: 600;
+}
+
+.react-datepicker__day-name {
+  color: white;
+  font-weight: 500;
+}
+
+.react-datepicker__day--selected,
+.react-datepicker__day--keyboard-selected {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius: 50%;
+}
+
+.react-datepicker__day:hover {
+  border-radius: 50%;
+  background-color: rgba(102, 126, 234, 0.2);
+}
+
+.react-datepicker__day--in-range {
+  background-color: rgba(102, 126, 234, 0.1);
+}
+
+.react-datepicker__day--in-selecting-range {
+  background-color: rgba(102, 126, 234, 0.2);
+}
+
+/* Стили для шаблонов */
+
+.templates-dropdown-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.templates-dropdown-input {
+  cursor: pointer;
+  padding-right: 40px;
+}
+
+.dropdown-arrow {
+  position: absolute;
+  right: 12px;
+  top: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  color: #666;
+  transition: transform 0.3s ease;
+  width: 20px;
+  height: 100%;
+}
+
+.templates-dropdown {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: #fff;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  margin-top: 4px;
+  max-height: 200px;
+  overflow-y: auto;
+  z-index: 100;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.template-dropdown-item {
+  padding: 12px 16px;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  transition: background-color 0.2s ease;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.template-item-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.template-view-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-view-btn:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  color: #764ba2;
+}
+
+.template-edit-btn {
+  background: none;
+  border: none;
+  color: #667eea;
+  font-size: 16px;
+  cursor: pointer;
+  padding: 4px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.template-edit-btn:hover {
+  background-color: rgba(102, 126, 234, 0.1);
+  color: #764ba2;
+}
+
+.template-dropdown-item:last-child {
+  border-bottom: none;
+}
+
+.template-dropdown-item:hover {
+  background-color: #f8f9fa;
+}
+
+.template-item-name {
+  flex: 1;
+  font-size: 14px;
+  color: #333;
+}
+
+.template-delete-btn {
+  background: none;
+  border: none;
+  color: #e74c3c;
+  font-size: 20px;
+  cursor: pointer;
+  padding: 0 8px;
+  line-height: 1;
+  transition: all 0.2s ease;
+  border-radius: 4px;
+}
+
+.template-delete-btn:hover {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: #c0392b;
+}
+
+
+.save-template-button {
+  padding: 12px 24px;
+  border: 2px solid #27ae60;
+  border-radius: 8px;
+  background-color: #27ae60;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.save-template-button:hover {
+  background-color: #229954;
+  border-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.save-template-button:active {
+  transform: translateY(0);
+}
+
+.save-template-button {
+  padding: 12px 24px;
+  border: 2px solid #27ae60;
+  border-radius: 8px;
+  background-color: #27ae60;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.save-template-button:hover {
+  background-color: #229954;
+  border-color: #229954;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(39, 174, 96, 0.3);
+}
+
+.save-template-button:active {
+  transform: translateY(0);
+}
+
+.template-button {
+  padding: 12px 24px;
+  border: 2px solid #667eea;
+  border-radius: 8px;
+  background-color: #fff;
+  color: #667eea;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  position: relative;
+  min-width: 200px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.button-text {
+  position: relative;
+  z-index: 1;
+}
+
+.template-button:hover:not(:disabled) {
+  background-color: #667eea;
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.template-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.template-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.8;
+}
+
+.template-button.save-template.loading {
+  background-color: #667eea;
+  color: #fff;
+  border-color: #667eea;
+}
+
+.template-button.save-template.success {
+  background-color: #27ae60;
+  color: #fff;
+  border-color: #27ae60;
+}
+
+/* Лоадер для кнопки */
+.button-loader {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  width: 16px;
+  height: 16px;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #fff;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+  z-index: 2;
+}
+
+@keyframes spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+/* Галочка для кнопки */
+.button-checkmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
+  animation: checkmarkAppear 0.3s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Стили для иконки информации */
+.info-icon {
+  color: #667eea;
+  cursor: help;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+  font-size: 16px;
+  margin-left: 4px;
+}
+
+.info-icon:hover {
+  color: #5568d3;
+}
+
+/* Стили для tooltip */
+.tooltip {
+  position: fixed;
+  background-color: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  max-width: 300px;
+  line-height: 1.4;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #333;
+}
+
+@keyframes checkmarkAppear {
+  from {
+    transform: translate(-50%, -50%) scale(0);
+    opacity: 0;
+  }
+  to {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 1;
+  }
+}
+
+/* Модальные окна */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-content {
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 24px;
+  max-width: 500px;
+  width: 90%;
+  max-height: 80vh;
+  overflow-y: auto;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from {
+    transform: translateY(20px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.modal-content h3 {
+  margin: 0 0 20px 0;
+  font-size: 20px;
+}
+
+.save-template-modal {
+  max-width: 500px;
+}
+
+.save-template-modal .form-group {
+  margin-bottom: 20px;
+}
+
+.save-template-modal .form-label {
+  margin-bottom: 8px;
+}
+
+.delete-template-modal {
+  max-width: 358px;
+  padding: 12px;
+}
+
+.delete-modal-inner {
+  width: 100%;
+}
+
+.delete-modal-message-wrapper {
+  display: flex;
+  align-items: flex-start;
+  margin-bottom: 8px;
+}
+
+.delete-modal-icon {
+  display: inline-flex;
+  width: 14px;
+  height: 14px;
+  margin-right: 8px;
+  color: rgb(255, 77, 79);
+  flex-shrink: 0;
+  align-items: center;
+  justify-content: center;
+}
+
+.delete-modal-text {
+  flex: 1;
+}
+
+.delete-modal-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+  margin-bottom: 4px;
+}
+
+.delete-modal-description {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+}
+
+.delete-modal-buttons {
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-top: 0;
+}
+
+.delete-button-secondary {
+  display: inline-flex;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid rgb(217, 217, 217);
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  color: rgba(0, 0, 0, 0.88);
+  background-color: rgb(255, 255, 255);
+  cursor: pointer;
+  box-shadow: rgba(0, 0, 0, 0.02) 0px 2px 0px 0px;
+  transition: 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+}
+
+.delete-button-secondary:hover {
+  color: rgba(0, 0, 0, 0.88);
+  background-color: rgb(255, 255, 255);
+  border-color: rgb(217, 217, 217);
+}
+
+.delete-button-primary {
+  display: inline-flex;
+  height: 24px;
+  padding: 0 7px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  font-size: 14px;
+  text-align: center;
+  white-space: nowrap;
+  color: rgb(255, 255, 255);
+  background-color: rgb(22, 119, 255);
+  cursor: pointer;
+  box-shadow: rgba(5, 145, 255, 0.1) 0px 2px 0px 0px;
+  transition: 0.2s cubic-bezier(0.645, 0.045, 0.355, 1);
+  justify-content: center;
+  align-items: center;
+  font-family: inherit;
+}
+
+.delete-button-primary:hover {
+  color: rgb(255, 255, 255);
+  background-color: rgb(22, 119, 255);
+  border-color: transparent;
+}
+
+/* Стили для Popconfirm из Ant Design */
+.delete-template-popconfirm {
+  z-index: 1050 !important;
+}
+
+.delete-template-popconfirm .ant-popover {
+  z-index: 1050 !important;
+}
+
+.delete-template-popconfirm .ant-popover-inner {
+  padding: 12px;
+  width: 358px;
+}
+
+.delete-template-popconfirm .ant-popover-inner-content {
+  padding: 0;
+}
+
+.delete-template-popconfirm .ant-popover-message {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.delete-template-popconfirm .ant-popover-message-title {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.88);
+  margin-bottom: 4px;
+  padding-left: 0;
+}
+
+.delete-template-popconfirm .ant-popover-description {
+  font-size: 14px;
+  line-height: 22px;
+  color: rgba(0, 0, 0, 0.65);
+  margin-top: 4px;
+}
+
+.delete-template-popconfirm .ant-popover-buttons {
+  margin-top: 12px;
+  text-align: right;
+}
+
+.delete-template-popconfirm .ant-popover-buttons button {
+  height: 32px;
+  padding: 4px 15px;
+  font-size: 14px;
+  border-radius: 6px;
+}
+
+/* Модальное окно просмотра шаблона */
+.modal-content.view-template-modal {
+  width: 700px !important;
+  max-width: 700px !important;
+}
+
+.view-template-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.view-template-header h3 {
+  margin: 0;
+  font-size: 20px;
+  font-weight: 600;
+  color: #333;
+}
+
+.view-template-close-button {
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  transition: color 0.2s ease;
+}
+
+.view-template-close-button:hover {
+  color: #333;
+}
+
+.view-template-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.view-template-name,
+.view-template-description {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.view-template-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: #333;
+}
+
+.view-template-name-value {
+  font-size: 16px;
+  color: #333;
+  padding: 8px 12px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+}
+
+.view-template-description-value {
+  font-size: 14px;
+  color: #333;
+  padding: 12px;
+  background-color: #f8f9fa;
+  border-radius: 4px;
+  border: 1px solid #e0e0e0;
+  min-height: 100px;
+  white-space: pre-wrap;
+  word-wrap: break-word;
+}
+
+.view-template-actions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid #e0e0e0;
+}
+
+/* Модальное окно превью товара */
+.product-preview-modal {
+  max-width: 800px;
+  width: 90%;
+}
+
+.product-preview-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid #e0e0e0;
+}
+
+.product-preview-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #333;
+}
+
+.preview-close-button {
+  background: none;
+  border: none;
+  font-size: 28px;
+  color: #666;
+  cursor: pointer;
+  padding: 0;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition: all 0.2s ease;
+}
+
+.preview-close-button:hover {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.product-preview-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.preview-main-image {
+  width: 100%;
+  height: 500px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #fafafa;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid #e0e0e0;
+}
+
+.preview-image-large {
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.preview-thumbnails-carousel {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  position: relative;
+  margin-top: 16px;
+}
+
+.preview-thumbnails-wrapper {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: nowrap;
+}
+
+.preview-thumbnail {
+  width: 80px;
+  height: 80px;
+  object-fit: contain;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  background-color: #fff;
+  padding: 4px;
+  flex-shrink: 0;
+}
+
+.preview-thumbnail:hover {
+  border-color: #667eea;
+}
+
+.preview-thumbnail.active {
+  border-color: #667eea;
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.preview-carousel-arrow {
+  background-color: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  font-size: 20px;
+  font-weight: bold;
+  color: #333;
+  transition: all 0.2s ease;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.preview-carousel-arrow:hover {
+  background-color: #fff;
+  border-color: #667eea;
+  color: #667eea;
+}
+
+.preview-carousel-arrow:active {
+  transform: scale(0.95);
+}
+
+.modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: flex-end;
+  margin-top: 20px;
+}
+
+.button-primary,
+.button-secondary,
+.button-danger {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+}
+
+.button-primary {
+  background-color: #667eea;
+  color: #fff;
+}
+
+.button-primary:hover {
+  background-color: #5568d3;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+}
+
+.button-secondary {
+  background-color: #f0f0f0;
+  color: #333;
+}
+
+.button-secondary:hover {
+  background-color: #e0e0e0;
+}
+
+.button-danger {
+  background-color: #e74c3c;
+  color: #fff;
+}
+
+.button-danger:hover {
+  background-color: #c0392b;
+}
+
+.button-small {
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+/* Список шаблонов */
+.templates-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.template-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 16px;
+  border: 2px solid #e0e0e0;
+  border-radius: 8px;
+  transition: all 0.3s ease;
+}
+
+.template-item:hover {
+  border-color: #667eea;
+  background-color: #f8f9ff;
+}
+
+.template-info {
+  flex: 1;
+}
+
+.template-name {
+  font-size: 16px;
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 4px;
+}
+
+.template-date {
+  font-size: 12px;
+  color: #666;
+}
+
+.template-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.no-templates {
+  text-align: center;
+  color: #666;
+  padding: 40px 20px;
+  font-size: 14px;
+}
+
+/* Поле со ссылкой на форму участника */
+.link-container {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+.link-input {
+  flex: 1;
+  padding: 10px 12px;
+  border: 2px solid #e0e0e0;
+  border-radius: 6px;
+  font-size: 14px;
+  font-family: 'Monaco', 'Menlo', 'Courier New', monospace;
+  background-color: #f8f9fa;
+  color: #333;
+  cursor: text;
+  transition: all 0.3s ease;
+}
+
+.link-input:focus {
+  outline: none;
+  border-color: #667eea;
+  background-color: #fff;
+  box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+}
+
+.copy-button {
+  padding: 10px 20px;
+  border: 2px solid #667eea;
+  border-radius: 6px;
+  background-color: #667eea;
+  color: #fff;
+  font-size: 14px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  font-family: inherit;
+  white-space: nowrap;
+  flex-shrink: 0;
+  position: relative;
+  min-width: 100px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.copy-button:hover:not(:disabled) {
+  background-color: #5568d3;
+  border-color: #5568d3;
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(102, 126, 234, 0.3);
+}
+
+.copy-button:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.copy-button:disabled {
+  cursor: not-allowed;
+}
+
+.copy-button.success {
+  background-color: #27ae60;
+  border-color: #27ae60;
+}
+
+.copy-button .button-text {
+  position: relative;
+  z-index: 1;
+}
+
+.copy-button .button-checkmark {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 18px;
+  font-weight: bold;
+  color: #fff;
+  z-index: 2;
+  animation: checkmarkAppear 0.3s ease;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Стили для иконки информации */
+.info-icon {
+  color: #667eea;
+  cursor: help;
+  transition: color 0.2s ease;
+  flex-shrink: 0;
+  font-size: 16px;
+  margin-left: 4px;
+}
+
+.info-icon:hover {
+  color: #5568d3;
+}
+
+/* Стили для tooltip */
+.tooltip {
+  position: fixed;
+  background-color: #333;
+  color: #fff;
+  padding: 8px 12px;
+  border-radius: 6px;
+  font-size: 12px;
+  z-index: 1000;
+  pointer-events: none;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  max-width: 300px;
+  line-height: 1.4;
+}
+
+.tooltip::before {
+  content: '';
+  position: absolute;
+  left: -6px;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 6px solid transparent;
+  border-right-color: #333;
+}
